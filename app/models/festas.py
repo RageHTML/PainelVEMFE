@@ -20,7 +20,16 @@ class Festa(SQLModel, table=True):
 def criar_festa(contrato: Contratos, contrato_id: int, tema: str, endereco_festa: str, numero_festa: str, bairro_festa: str, descricao: str):
     try:  
         with Session(engine) as session:
-            festa = Festa(contrato=contrato, contrato_id=contrato_id, tema=tema, endereco=endereco_festa, numero=numero_festa, bairro=bairro_festa, descricao=descricao)
+            festa = Festa(
+                contrato=contrato,
+                contrato_id=contrato_id,
+                tema=tema,
+                endereco=endereco_festa,
+                numero=numero_festa,
+                bairro=bairro_festa,
+                descricao=descricao
+            )
+            
             session.add(festa)
             session.commit()
             session.refresh(festa)

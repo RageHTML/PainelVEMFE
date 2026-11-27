@@ -49,7 +49,6 @@ if (formulario) {
         let campos_iterator = form.entries()
         let campos = Object.fromEntries(campos_iterator)
         let campos_json = JSON.stringify(campos)
-        let campos_obj = JSON.parse(campos_json)
 
         resposta = await fetch("/festas", {
             method: "POST",

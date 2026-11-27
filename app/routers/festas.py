@@ -27,4 +27,4 @@ async def pagina_produtos(request: Request):
 async def criar_festa(request: Request):
     from app.models.contratos import criar_contrato
     data = await request.json()
-    return await criar_contrato(request)
+    return await criar_contrato(data)

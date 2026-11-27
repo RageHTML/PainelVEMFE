@@ -17,7 +17,7 @@ import re
 
 def nome_ortografico(t):
    nome_t = re.split(r"\s+", texto.strip())
-   print(nome_t)
+   print("Nome", nome_t)
    return t
 
 def converter_numero_extenso(valor):
@@ -229,42 +229,7 @@ def contrato_forum():
   criar_texto(f"<b>{titulos_clasulas['6']}</b>", tipo_texto["2"])
   for f in t['forum']:
     criar_texto(f, tipo_texto['1'])
-   
-async def gerar_contrato(request: Request):
-  campos_dict = await request.json()
-
-
-  nome_ortografico(campos_dict.get("nome_completo"))
-
-  contrato_preambulo(
-    campos_dict.get("nome_completo"),
-    campos_dict.get("cpf"),
-    campos_dict.get("bairro"),
-    campos_dict.get("endereco"),
-    campos_dict.get("numero")
-  )
-
-  contrato_objeto(texto_split)
-
-  contrato_data_prazo(
-    campos_dict.get("data_entregue"), 
-    "16:00", 
-    campos_dict.get("bairro_festa"),
-    campos_dict.get("endereco_festa"), 
-    campos_dict.get("numero_festa")
-  )
-
-  contrato_valor_pagamento(
-    campos_dict.get("valor"),
-    campos_dict.get("forma_pagamento"),
-    campos_dict.get("status")
-  )
-
-  contrato_responsabilidade()
-  contrato_multa("07", "30")
-  contrato_forum()
-  pdf.save()
-
+ 
 class Contratos(SQLModel, table=True):
     __tablename__ = "contratos"
     cliente: Optional["Cliente"] = Relationship(back_populates="contrato")
@@ -301,6 +266,7 @@ def retornar_contratos(nome: str):
     for c in contratos:
         contratos_dict.append({
             'id_cliente': c.cliente.id,
+            'descricao': c.festa.descricao,
             'nome_completo': c.cliente.nome_completo,
             'nome_mae': c.cliente.nome_mae,
             'cpf': c.cliente.cpf,
@@ -317,8 +283,40 @@ def retornar_contratos(nome: str):
             'numero_festa': c.festa.numero
         })
     return contratos_dict
+  
+async def gerar_contrato(request: Request):
+  campos_dict = await request.json()
 
-        
+  contrato_preambulo(
+    campos_dict.get("nome_completo"),
+    campos_dict.get("cpf"),
+    campos_dict.get("bairro"),
+    campos_dict.get("endereco"),
+    campos_dict.get("numero")
+  )
+
+  contrato_objeto(texto_split)
+
+  contrato_data_prazo(
+    campos_dict.get("data_entregue"), 
+    "16:00", 
+    campos_dict.get("bairro_festa"),
+    campos_dict.get("endereco_festa"), 
+    campos_dict.get("numero_festa")
+  )
+
+  contrato_valor_pagamento(
+    campos_dict.get("valor"),
+    campos_dict.get("forma_pagamento"),
+    campos_dict.get("status")
+  )
+
+  contrato_responsabilidade()
+  contrato_multa("07", "30")
+  contrato_forum()
+  pdf.save()
+
+
 def buscar_id_contrato(nome: str):
     from app.models.clientes import buscar_id_cliente
     id_cliente = buscar_id_cliente(nome)
@@ -334,7 +332,7 @@ async def criar_contrato(request: Request):
     from app.models.universal import transformar_date
     from app.models.clientes import buscar_id_cliente
     
-    campos_dict = await request.json()
+    campos_dict = request
     chave_campos = campos_dict.keys()
     
     for c in chave_campos:
