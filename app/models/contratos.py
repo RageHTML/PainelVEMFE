@@ -15,10 +15,23 @@ from num2words import num2words
 from datetime import datetime
 import re
 
-def nome_ortografico(t):
-   nome_t = re.split(r"\s+", texto.strip())
-   print("Nome", nome_t)
-   return t
+def nome_ortografico(nome):
+  nomes_separados = re.split(r"\s+", nome.strip())
+  nome_lista = []
+
+  for parte in nomes_separados:
+    nome_corrigido = ""
+    
+    for indice, letra in enumerate(parte):
+      if indice == 0:
+        nome_corrigido += letra.upper()
+      else:
+        nome_corrigido += letra.lower()
+
+    nome_lista.append(nome_corrigido)
+
+  nome_completo = " ".join(nome_lista)
+  return nome_completo
 
 def converter_numero_extenso(valor):
   if valor == None:
@@ -288,7 +301,7 @@ async def gerar_contrato(request: Request):
   campos_dict = await request.json()
 
   contrato_preambulo(
-    campos_dict.get("nome_completo"),
+    nome_ortografico(campos_dict.get("nome_completo")),
     campos_dict.get("cpf"),
     campos_dict.get("bairro"),
     campos_dict.get("endereco"),

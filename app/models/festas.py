@@ -4,6 +4,7 @@ from typing import Optional
 from app.database import engine
 from datetime import date
 from app.models.contratos import Contratos
+
 class Festa(SQLModel, table=True):
     __tablename__ = "festa"
 
