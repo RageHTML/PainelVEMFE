@@ -47,8 +47,35 @@
                 <a href="/festas/buscar">Festas</a>
             </nav>
         {% endif %}
-        
+
+        {% if mostrar_nav_produtos %}
+            <nav class="nav-produto">
+                <a href="/produtos">Novo Produto</a>
+                <a href="/produtos/buscar">Produtos</a>
+            </nav>
+        {% endif %}
+
+        {% if mostrar_pop_festas %}
+            <div id="modal-blur">
+                <div id="modal-background">
+                    <div id="modal-fechar">
+                        <button>X</button>
+                    </div>
+                    <form>
+                        <label for="nome_item">Nome do Item</label>
+                        <input name="nome_item" id="nome_item" type="text">
+
+                        <label for="quantidade_item">Quatidade</label>
+                        <input name="quantidade_item" id="quantidade_item" type="number">
+                    </form>
+                    <button type="submit">Adicionar</button>
+                </div>
+            </div>
+        {% endif %}
+
         {% block content %}{% endblock %}
+
+
     </main>
 
     <script src="/static/js/global.js" defer></script>
