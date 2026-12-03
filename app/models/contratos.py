@@ -33,6 +33,10 @@ def nome_ortografico(nome):
   nome_completo = " ".join(nome_lista)
   return nome_completo
 
+def descricao_formatada(descricao):
+   
+   return descricao
+
 def converter_numero_extenso(valor):
   if valor == None:
     return "sem valor"

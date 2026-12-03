@@ -1,10 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
     const sidebar = document.getElementById('sidebar');
     const toggleBtn = document.getElementById('toggle-btn');
+    const btn_fechar = document.getElementById('btn-fechar');
 
     toggleBtn.addEventListener('click', () => {
         sidebar.classList.toggle('collapsed');
     });
+
+    btn_fechar.addEventListener('click', () => {
+        console.log("fechar")
+    }
 });
 
 
@@ -29,3 +34,5 @@ function exibirNotificacao(mensagem, codigo, tipo) {
         }, 400); 
     }, 2000);
 }
+
+doc
