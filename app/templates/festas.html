@@ -1,9 +1,11 @@
 {% extends "global.html" %}
 {% set mostrar_nav_festas = true %}
-{% set mostrar_pop_festas = true %}
 
 {% block title %}Novo Produto - PainelVF{% endblock %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="/static/css/criar_festas.css">
+{% endblock %}
 {% block extra_js %}
     <script src="/static/js/criar_festas.js" defer></script>
 {% endblock %}
@@ -26,9 +28,6 @@
         <label for="tema">Tema:</label>
         <input type="text" id="tema" name="tema" placeholder="Tema..">
 
-        <label for="descricao">Descricao:</label>
-        <textarea id="descricao" name="descricao" rows="5" cols="30"></textarea>
-
         <label for="valor">Valor:</label>
         <input type="text" id="valor" name="valor" autocomplete="off" placeholder="Digite o valor...">
 
@@ -44,14 +43,26 @@
         <button type="submit">Enviar</button>
     </form>
 
-    <div id="modal-festa">
-        <form>
-            <label for="nome_item">Nome do Item</label>
-            <input name="nome_item" id="nome_item" type="text">
+    <div id="div_descricao">
+        <p>Adiconar Items</p>
+        <button id="btn_novo_item" type="button">+</button>
+        <p>Items</p>
+        <div id="div_items"></div>
+    </div>
 
-            <label for="quantidade_item">Quatidade</label>
-            <input name="quantidade_item" id="quantidade_item" type="number">
 
-        </form>
+    <div id="modal-blur">
+        <div id="modal-background">
+            <button type="button" id="btn-fechar">X</button>
+            <form metod="post" id="form_item">
+                <label for="nome_item">Nome do Item</label>
+                <input name="nome_item" id="nome_item" type="text">
+
+                <label for="quantidade_item">Quatidade</label>
+                <input name="quantidade_item" id="quantidade_item" type="number">
+                
+                <button type="submit">Adicionar</button>
+            </form>
+        </div>
     </div>
 {% endblock %}

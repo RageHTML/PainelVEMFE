@@ -54,23 +54,7 @@
                 <a href="/produtos/buscar">Produtos</a>
             </nav>
         {% endif %}
-
-        {% if mostrar_pop_festas %}
-            <div id="modal-blur">
-                <div id="modal-background">
-                    <button type="button" id="btn-fechar">X</button>
-                    <form>
-                        <label for="nome_item">Nome do Item</label>
-                        <input name="nome_item" id="nome_item" type="text">
-
-                        <label for="quantidade_item">Quatidade</label>
-                        <input name="quantidade_item" id="quantidade_item" type="number">
-                    </form>
-                    <button type="submit">Adicionar</button>
-                </div>
-            </div>
-        {% endif %}
-
+        
         {% block content %}{% endblock %}
 
 

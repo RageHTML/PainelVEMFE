@@ -28,3 +28,8 @@ async def criar_festa(request: Request):
     from app.models.contratos import criar_contrato
     data = await request.json()
     return await criar_contrato(data)
+
+@router.post("/festas/item")
+async def criar_item(request: Request):
+    data = await request.json()
+    return data.get("nome_item")
