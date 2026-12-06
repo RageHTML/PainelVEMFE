@@ -4,15 +4,27 @@ const formulario = document.getElementById("form");
 const formulario_item = document.getElementById("form_item");
 let clienteEncontrado = null;
 
+let qntd = 0 
+
 function criarItem(nome_do_item) {
     let div_items = document.getElementById("div_items")
     let div_item = document.createElement("div")
+    div_item.setAttribute("id", `div_item`)
+
     let nome_item = document.createElement("p")
     nome_item.textContent = nome_do_item
-    let btn_item_fechar = document.createElement("button")
+    
+    let btn_item = document.createElement("button")
+    btn_item.setAttribute("id", "btn_item")
+    btn_item.setAttribute("type", "button")
+    btn_item.textContent = "x"
+
+    btn_item.addEventListener("click", () => {
+        div_item.remove()
+    })
     div_items.appendChild(div_item)
     div_item.appendChild(nome_item)
-    div_item.appendChild(btn_item_fechar)
+    div_item.appendChild(btn_item)
 }
 
 if (campo_busca) {
