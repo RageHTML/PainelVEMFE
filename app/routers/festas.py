@@ -32,4 +32,9 @@ async def criar_festa(request: Request):
 @router.post("/festas/item")
 async def criar_item(request: Request):
     data = await request.json()
-    return data.get("nome_item")
+    
+    dict_item = {
+        "nome_item": data.get("nome_item"),
+        "quantidade_item": data.get("quantidade_item") 
+    }
+    return dict_item

@@ -3,10 +3,18 @@ const lista_clientes = document.getElementById("lista_clientes");
 const formulario = document.getElementById("form");
 const formulario_item = document.getElementById("form_item");
 let clienteEncontrado = null;
+let items = []
 
-let qntd = 0 
+function criarItem(nome_do_item, quantidade_item) {
+    
+    let novo_item = {
+        "nome_item": nome_do_item,
+        "quantidade_item": quantidade_item
+    }
 
-function criarItem(nome_do_item) {
+    items.push(novo_item)
+
+    console.log(items)
     let div_items = document.getElementById("div_items")
     let div_item = document.createElement("div")
     div_item.setAttribute("id", `div_item`)
@@ -19,9 +27,16 @@ function criarItem(nome_do_item) {
     btn_item.setAttribute("type", "button")
     btn_item.textContent = "x"
 
+
     btn_item.addEventListener("click", () => {
         div_item.remove()
+        const indice = items.indexOf(novo_item)
+
+        if (indice !== -1){
+            items.splice(indice, 1)
+        }
     })
+
     div_items.appendChild(div_item)
     div_item.appendChild(nome_item)
     div_item.appendChild(btn_item)
@@ -70,14 +85,22 @@ if (formulario) {
         event.preventDefault();
 
         let form = new FormData(formulario)
-        let campos_iterator = form.entries()
-        let campos = Object.fromEntries(campos_iterator)
-        let campos_json = JSON.stringify(campos)
+        let campos = Object.fromEntries(form.entries())
+        
+        let payload = {
+            campos,
+            items: items
+        }
 
-        resposta = await fetch("/festas/item", {
+        let payload_json = JSON.stringify(payload)
+
+        console.log(payload)
+
+
+        resposta = await fetch("/festas", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: campos_json
+            body: payload_json
         });
 
         const dados = await resposta.json();
@@ -98,26 +121,11 @@ if (formulario_item) {
         let form = new FormData(formulario_item)
         let campos_iterator = form.entries()
         let campos = Object.fromEntries(campos_iterator)
-        let campos_json = JSON.stringify(campos)
 
-        console.log(campos_json)
-
-        resposta = await fetch("/festas/item", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: campos_json
-        });
-
-        const dados = await resposta.json();
-
-        if (resposta.ok == false){
-            exibirNotificacao(`${dados.detail}`, `${dados.status_code}`, "error");
-        } else {
-            exibirNotificacao("Item criado!", "200", "sucesso");
-            criarItem(dados)
-            formulario.reset();
-        }
-    });
+        exibirNotificacao("Item criado!", "200", "sucesso");
+        criarItem(campos.nome_item, campos.quantidade_item)
+        formulario_item.reset();
+    })
 }
 
 document.addEventListener('DOMContentLoaded', () => {
