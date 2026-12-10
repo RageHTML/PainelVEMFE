@@ -94,9 +94,6 @@ if (formulario) {
 
         let payload_json = JSON.stringify(payload)
 
-        console.log(payload)
-
-
         resposta = await fetch("/festas", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
