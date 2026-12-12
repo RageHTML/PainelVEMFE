@@ -14,7 +14,6 @@ function criarItem(nome_do_item, quantidade_item) {
 
     items.push(novo_item)
 
-    console.log(items)
     let div_items = document.getElementById("div_items")
     let div_item = document.createElement("div")
     div_item.setAttribute("id", `div_item`)

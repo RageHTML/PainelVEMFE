@@ -1,16 +1,18 @@
 from sqlmodel import Session, select, Field, SQLModel, Relationship
+from sqlalchemy import Column, JSON
 from fastapi import Request, HTTPException
 from typing import Optional
 from app.database import engine
 from datetime import date
 from app.models.contratos import Contratos
+import json
 
 class Festa(SQLModel, table=True):
     __tablename__ = "festa"
 
     id: int | None = Field(default=None, primary_key=True)
     tema: str  | None = Field(default=None)
-    descricao: str | None = Field(default=None)
+    descricao: list[dict] = Field(default=[], sa_column=Column(JSON))
     endereco: str | None = Field(default=None)
     numero: str | None = Field(default=None)
     bairro: str  | None = Field(default=None)
@@ -28,7 +30,7 @@ def criar_festa(contrato: Contratos, contrato_id: int, tema: str, endereco_festa
                 endereco=endereco_festa,
                 numero=numero_festa,
                 bairro=bairro_festa,
-                descricao=descricao
+                descricao=json.dumps(descricao, ensure_ascii=False)
             )
             
             session.add(festa)

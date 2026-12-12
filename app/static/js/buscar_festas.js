@@ -227,6 +227,7 @@ function gerar_contrato(dados, botao_contrato) {
                 exibirNotificacao(dados_back.detail, resposta.status, "error");
                 return;
             }
+
             exibirNotificacao("Contrato gerado com sucesso!", "200", "success");
 
         } catch (erro) {
@@ -304,7 +305,6 @@ if (formulario) {
         });
 
         const dados = await resposta.json();
-        console.log(dados)
 
         dados.forEach((dados) => {
             criar_div_cliente(dados)

@@ -260,6 +260,7 @@ class Contratos(SQLModel, table=True):
     status: str | None = Field(default="pendente")
     data_pedido: date | None = Field()
     data_entregue: date | None = Field(default=None)
+    descricao: str | None = Field(default = None)
 
 def buscar_contratos(nome: str):
     from app.models.clientes import buscar_id_cliente
@@ -297,7 +298,8 @@ def retornar_contratos(nome: str):
             'data_entregue': c.data_entregue,
             'bairro_festa': c.festa.bairro,
             'endereco_festa': c.festa.endereco,
-            'numero_festa': c.festa.numero
+            'numero_festa': c.festa.numero,
+            'descricao': c.festa.descricao
         })
     return contratos_dict
   
@@ -348,8 +350,14 @@ async def criar_contrato(request: Request):
     from app.models.festas import criar_festa
     from app.models.universal import transformar_date
     from app.models.clientes import buscar_id_cliente
-    
-    campos_dict = request
+
+    items_descricao = request["items"]
+
+    for i in items_descricao:
+       print("-----", i["nome_item"])
+
+    campos_dict = request["campos"]
+
     chave_campos = campos_dict.keys()
     
     for c in chave_campos:
@@ -378,7 +386,7 @@ async def criar_contrato(request: Request):
           bairro_festa=campos_dict.get("bairro"),
           endereco_festa=campos_dict.get("endereco"), 
           numero_festa=campos_dict.get("numero"), 
-          descricao=campos_dict.get("descricao")
+          #descricao=
         )
         raise HTTPException(detail="Cliente cadastrado", status_code="200")
     except Exception as e:
