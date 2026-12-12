@@ -352,10 +352,7 @@ async def criar_contrato(request: Request):
     from app.models.clientes import buscar_id_cliente
 
     items_descricao = request["items"]
-
-    for i in items_descricao:
-       print("-----", i["nome_item"])
-
+  
     campos_dict = request["campos"]
 
     chave_campos = campos_dict.keys()
@@ -386,7 +383,7 @@ async def criar_contrato(request: Request):
           bairro_festa=campos_dict.get("bairro"),
           endereco_festa=campos_dict.get("endereco"), 
           numero_festa=campos_dict.get("numero"), 
-          #descricao=
+          descricao=items_descricao
         )
         raise HTTPException(detail="Cliente cadastrado", status_code="200")
     except Exception as e:
