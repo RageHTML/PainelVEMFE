@@ -14,6 +14,7 @@ from reportlab.pdfgen import canvas
 from num2words import num2words
 from datetime import datetime
 import re
+import json
 
 def nome_ortografico(nome):
   nomes_separados = re.split(r"\s+", nome.strip())
@@ -74,9 +75,6 @@ styles = getSampleStyleSheet()
 
 pdf_x = 40
 pdf_y = 800
-
-texto = '1Bola 2Balo 3mesa 4Mesa'
-texto_split = texto.split()
 
 
 paragrafo = ParagraphStyle(
@@ -205,12 +203,8 @@ def contrato_objeto(items):
   t = texto_clasulas()
   criar_texto(f"<b>{titulos_clasulas['1']}</b>", tipo_texto["2"])
   criar_texto(t['objetos'], tipo_texto["1"])
-
-  if items:
-    for i in items:
-      criar_texto(i, tipo_texto["3"])
-  else:
-    return None
+  for i in items:
+     criar_texto(f"{i["quantidade_item"]} {i["nome_item"]} ", tipo_texto["3"])
 
 def contrato_data_prazo(data, hora, bairro_festa, endereco_festa, numero_festa, ):
   if not data or not hora or not bairro_festa or not endereco_festa:
@@ -306,6 +300,10 @@ def retornar_contratos(nome: str):
 async def gerar_contrato(request: Request):
   campos_dict = await request.json()
 
+  items_descricao = json.loads(campos_dict.get("descricao"))
+
+  print("ITEMSSSSS: ", items_descricao)
+
   contrato_preambulo(
     nome_ortografico(campos_dict.get("nome_completo")),
     campos_dict.get("cpf"),
@@ -314,7 +312,7 @@ async def gerar_contrato(request: Request):
     campos_dict.get("numero")
   )
 
-  contrato_objeto(texto_split)
+  contrato_objeto(items_descricao)
 
   contrato_data_prazo(
     campos_dict.get("data_entregue"), 
@@ -385,6 +383,7 @@ async def criar_contrato(request: Request):
           numero_festa=campos_dict.get("numero"), 
           descricao=items_descricao
         )
+
         raise HTTPException(detail="Cliente cadastrado", status_code="200")
     except Exception as e:
         erro = str(e).replace("\n", "").strip()
