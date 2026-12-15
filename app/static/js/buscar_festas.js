@@ -235,6 +235,11 @@ function gerar_contrato(dados, botao_contrato) {
             clientesEncontrados = null;
             exibirNotificacao('Erro de conexão com o servidor', '400', "error");
         }
+    
+        const blob = Blob()
+        const url = URL.createObjectURL(blob)
+        botao_contrato.href = url
+        botao_contrato.download = "contrato"
     });
 }
 

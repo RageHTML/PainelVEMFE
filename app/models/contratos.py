@@ -15,6 +15,8 @@ from num2words import num2words
 from datetime import datetime
 import re
 import json
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 def nome_ortografico(nome):
   nomes_separados = re.split(r"\s+", nome.strip())
@@ -70,7 +72,13 @@ def data_extenso():
     return f"{dia} de {mes} de {ano}"
 
 
-pdf = canvas.Canvas('contrato.pdf', pagesize=A4, verbosity=0)
+
+diretorio_base = Path(__file__).resolve().parent.parent
+pasta_contrato = diretorio_base / "contratos"
+pasta_contrato.mkdir(parents=True, exist_ok=True)
+caminho_pdf = pasta_contrato / "contrato.pdf"
+
+pdf = canvas.Canvas(str(caminho_pdf), pagesize=A4, verbosity=0)
 styles = getSampleStyleSheet()
 
 pdf_x = 40
@@ -300,10 +308,6 @@ def retornar_contratos(nome: str):
 async def gerar_contrato(request: Request):
   campos_dict = await request.json()
 
-  items_descricao = json.loads(campos_dict.get("descricao"))
-
-  print("ITEMSSSSS: ", items_descricao)
-
   contrato_preambulo(
     nome_ortografico(campos_dict.get("nome_completo")),
     campos_dict.get("cpf"),
@@ -312,7 +316,7 @@ async def gerar_contrato(request: Request):
     campos_dict.get("numero")
   )
 
-  contrato_objeto(items_descricao)
+  contrato_objeto(json.loads(campos_dict.get("descricao")))
 
   contrato_data_prazo(
     campos_dict.get("data_entregue"), 
@@ -331,7 +335,14 @@ async def gerar_contrato(request: Request):
   contrato_responsabilidade()
   contrato_multa("07", "30")
   contrato_forum()
+
   pdf.save()
+
+  return FileResponse(
+     path = str(caminho_pdf),
+     filename = "contrato.pdf",
+     media_type= "application/pdf"
+  )
 
 
 def buscar_id_contrato(nome: str):

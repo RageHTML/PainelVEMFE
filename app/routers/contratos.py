@@ -14,5 +14,5 @@ async def todos_contratos(request: Request):
 @router.post("/contratos/gerar")
 async def gerar(request: Request):
   from app.models.contratos import gerar_contrato
-  await gerar_contrato(request)
-  raise HTTPException(detail="sucesso", status_code=200)
+  contrato = await gerar_contrato(request)
+  return contrato
