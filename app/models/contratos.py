@@ -74,10 +74,9 @@ def data_extenso():
 
 
 diretorio_base = Path(__file__).resolve().parent.parent
-pasta_contrato = diretorio_base / "contratos"
+pasta_contrato = diretorio_base / "static" / "files"
 pasta_contrato.mkdir(parents=True, exist_ok=True)
 caminho_pdf = pasta_contrato / "contrato.pdf"
-
 pdf = canvas.Canvas(str(caminho_pdf), pagesize=A4, verbosity=0)
 styles = getSampleStyleSheet()
 

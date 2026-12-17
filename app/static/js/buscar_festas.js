@@ -221,25 +221,31 @@ function gerar_contrato(dados, botao_contrato) {
                 body: JSON.stringify(dados)
             });
 
-            let dados_back = await resposta.json();
-
             if (!resposta.ok) {
                 exibirNotificacao(dados_back.detail, resposta.status, "error");
                 return;
             }
 
+            let dados_back = await resposta.blob()
+            let url_download = URL.createObjectURL(dados_back);
+
+            let link_temp = document.createElement("a");
+            document.body.appendChild(link_temp)
+            link_temp.setAttribute("href", `${url_download}`)
+            link_temp.setAttribute("download", `contrato`)
+            link_temp.click();
+
+            document.body.removeChild(link_temp)
+            URL.revokeObjectURL(url_download);
+            
             exibirNotificacao("Contrato gerado com sucesso!", "200", "success");
 
         } catch (erro) {
+            console.log(erro)
             console.error("Erro de conexão:", erro);
             clientesEncontrados = null;
             exibirNotificacao('Erro de conexão com o servidor', '400', "error");
         }
-    
-        const blob = Blob()
-        const url = URL.createObjectURL(blob)
-        botao_contrato.href = url
-        botao_contrato.download = "contrato"
     });
 }
 
