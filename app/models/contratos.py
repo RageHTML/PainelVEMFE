@@ -17,6 +17,9 @@ import re
 import json
 from pathlib import Path
 from fastapi.responses import FileResponse
+import random
+
+styles = getSampleStyleSheet()
 
 def nome_ortografico(nome):
   nomes_separados = re.split(r"\s+", nome.strip())
@@ -70,19 +73,6 @@ def data_extenso():
     ano = dt.year
     
     return f"{dia} de {mes} de {ano}"
-
-
-
-diretorio_base = Path(__file__).resolve().parent.parent
-pasta_contrato = diretorio_base / "static" / "files"
-pasta_contrato.mkdir(parents=True, exist_ok=True)
-caminho_pdf = pasta_contrato / "contrato.pdf"
-pdf = canvas.Canvas(str(caminho_pdf), pagesize=A4, verbosity=0)
-styles = getSampleStyleSheet()
-
-pdf_x = 40
-pdf_y = 800
-
 
 paragrafo = ParagraphStyle(
     'EstiloCorpo', parent=styles['Normal'], fontSize=12, leading=18, alignment=TA_LEFT
@@ -185,68 +175,6 @@ def texto_clasulas(cliente=None, codigo=None,bairro=None,  endereco=None, numero
   }
 
   return dict_textos
-
-def criar_texto(texto, style):
-  global pdf_y
-  paragrafo = Paragraph(texto, style)
-
-  x_max = 515
-  y_max = 800
-
-  _, y_restante = paragrafo.wrapOn(pdf, x_max, y_max)
-
-  if pdf_y - y_restante < 80:
-    pdf.showPage()  
-    pdf_y = 800 
-
-  pdf_y -= y_restante + 14
-  paragrafo.drawOn(pdf, pdf_x, pdf_y)
-
-def contrato_preambulo(cliente, codigo, bairro, endereco, numero):
-  t = texto_clasulas(cliente=cliente, codigo=codigo, bairro=bairro, endereco=endereco, numero=numero)
-  criar_texto(t['preambulo'], tipo_texto["1"])
-
-def contrato_objeto(items):
-  t = texto_clasulas()
-  criar_texto(f"<b>{titulos_clasulas['1']}</b>", tipo_texto["2"])
-  criar_texto(t['objetos'], tipo_texto["1"])
-  for i in items:
-     criar_texto(f"{i["quantidade_item"]} {i["nome_item"]} ", tipo_texto["3"])
-
-def contrato_data_prazo(data, hora, bairro_festa, endereco_festa, numero_festa, ):
-  if not data or not hora or not bairro_festa or not endereco_festa:
-    return None
-  else:
-    t = texto_clasulas(data=data, hora=hora, bairro_festa=bairro_festa, endereco_festa=endereco_festa, numero_festa=numero_festa)
-    criar_texto(f"<b>{titulos_clasulas['2']}</b>", tipo_texto["2"])
-    criar_texto(t['data_prazo'], tipo_texto["1"])
-
-def contrato_valor_pagamento(valor, forma_de_pagamento, estado):
-  if not valor or not forma_de_pagamento or not estado:
-    return None
-  else:
-    t = texto_clasulas(valor=valor, forma_de_pagamento=forma_de_pagamento, estado=estado)
-    criar_texto(f"<b>{titulos_clasulas['3']}</b>", tipo_texto["2"])
-    criar_texto(t['valor_pagemento'], tipo_texto["1"])
-
-def contrato_responsabilidade():
-  t = texto_clasulas()
-  criar_texto(f"<b>{titulos_clasulas['4']}</b>", tipo_texto["2"])
-  criar_texto(t['declaracao_responsabilidade'], tipo_texto["1"])
-  for r in t['responsabilidades']:
-    criar_texto(r, tipo_texto["3"])
-
-def contrato_multa(tempo, porcentagem):
-  t = texto_clasulas(tempo=tempo, porcentagem=porcentagem)
-  criar_texto(f"<b>{titulos_clasulas['5']}</b>", tipo_texto["2"])
-  criar_texto(t['multa'], tipo_texto["1"])
-
-def contrato_forum():
-  data_contrato = data_extenso()
-  t = texto_clasulas(data_contrato=data_contrato)
-  criar_texto(f"<b>{titulos_clasulas['6']}</b>", tipo_texto["2"])
-  for f in t['forum']:
-    criar_texto(f, tipo_texto['1'])
  
 class Contratos(SQLModel, table=True):
     __tablename__ = "contratos"
@@ -304,7 +232,80 @@ def retornar_contratos(nome: str):
         })
     return contratos_dict
   
+
+pdf_x = 40
+pdf_y = 800
+
 async def gerar_contrato(request: Request):
+
+  diretorio_base = Path(__file__).resolve().parent.parent
+  pasta_contrato = diretorio_base / "static" / "files"
+  pasta_contrato.mkdir(parents=True, exist_ok=True)
+  caminho_pdf = pasta_contrato / f"contrato.pdf"
+  pdf = canvas.Canvas(str(caminho_pdf), pagesize=A4, verbosity=0)
+
+  def criar_texto(texto, style):
+    global pdf_y 
+    paragrafo = Paragraph(texto, style)
+
+    x_max = 515
+    y_max = 800
+
+    _, y_restante = paragrafo.wrapOn(pdf, x_max, y_max)
+
+    if pdf_y - y_restante < 80:
+      pdf.showPage()  
+      pdf_y = 800 
+
+    pdf_y -= y_restante + 14
+    paragrafo.drawOn(pdf, pdf_x, pdf_y)
+  
+  def contrato_preambulo(cliente, codigo, bairro, endereco, numero):
+    t = texto_clasulas(cliente=cliente, codigo=codigo, bairro=bairro, endereco=endereco, numero=numero)
+    criar_texto(t['preambulo'], tipo_texto["1"])
+
+  def contrato_objeto(items):
+    t = texto_clasulas()
+    criar_texto(f"<b>{titulos_clasulas['1']}</b>", tipo_texto["2"])
+    criar_texto(t['objetos'], tipo_texto["1"])
+    for i in items:
+      criar_texto(f"{i["quantidade_item"]} {i["nome_item"]} ", tipo_texto["3"])
+
+  def contrato_data_prazo(data, hora, bairro_festa, endereco_festa, numero_festa, ):
+    if not data or not hora or not bairro_festa or not endereco_festa:
+      return None
+    else:
+      t = texto_clasulas(data=data, hora=hora, bairro_festa=bairro_festa, endereco_festa=endereco_festa, numero_festa=numero_festa)
+      criar_texto(f"<b>{titulos_clasulas['2']}</b>", tipo_texto["2"])
+      criar_texto(t['data_prazo'], tipo_texto["1"])
+
+  def contrato_valor_pagamento(valor, forma_de_pagamento, estado):
+    if not valor or not forma_de_pagamento or not estado:
+      return None
+    else:
+      t = texto_clasulas(valor=valor, forma_de_pagamento=forma_de_pagamento, estado=estado)
+      criar_texto(f"<b>{titulos_clasulas['3']}</b>", tipo_texto["2"])
+      criar_texto(t['valor_pagemento'], tipo_texto["1"])
+
+  def contrato_responsabilidade():
+    t = texto_clasulas()
+    criar_texto(f"<b>{titulos_clasulas['4']}</b>", tipo_texto["2"])
+    criar_texto(t['declaracao_responsabilidade'], tipo_texto["1"])
+    for r in t['responsabilidades']:
+      criar_texto(r, tipo_texto["3"])
+
+  def contrato_multa(tempo, porcentagem):
+    t = texto_clasulas(tempo=tempo, porcentagem=porcentagem)
+    criar_texto(f"<b>{titulos_clasulas['5']}</b>", tipo_texto["2"])
+    criar_texto(t['multa'], tipo_texto["1"])
+
+  def contrato_forum():
+    data_contrato = data_extenso()
+    t = texto_clasulas(data_contrato=data_contrato)
+    criar_texto(f"<b>{titulos_clasulas['6']}</b>", tipo_texto["2"])
+    for f in t['forum']:
+      criar_texto(f, tipo_texto['1'])
+
   campos_dict = await request.json()
 
   contrato_preambulo(
@@ -335,6 +336,7 @@ async def gerar_contrato(request: Request):
   contrato_multa("07", "30")
   contrato_forum()
 
+  pdf.showPage()
   pdf.save()
 
   return FileResponse(
