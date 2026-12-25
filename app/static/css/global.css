@@ -23,12 +23,84 @@ body {
     margin: 8px;
 }
 
-.sidebar .nav-link svg {
+.sidebar ul li a span{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px
+    
+}
+
+.sidebar ul li a span p{
+    margin: 0;
+}
+
+.sidebar ul li a svg {
     display: block;       
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 22px;
+    flex-shrink: 0;
+    fill: currentColor;  
+}
+
+
+.sidebar ul li a:hover {
+    background-color: #e7ece8;
+}
+
+.sidebar .submenu-btn {
+    top: 0;
+    left: 0;
+    width:  100%;
+    border: none;
+    background: none;
+    padding: 8px 12px;
+    color: #242d27;
+    text-align: left;
+    font-family: inherit;
+    font-size: inherit;
+    display: block
+}
+
+.sidebar .submenu-btn:hover {
+    background-color: #e7ece8;
+}
+
+.submenu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 250ms ease;
+}
+
+.submenu-open {
+    grid-template-rows: 1fr;
+}
+
+.submenu ul{
+    overflow: hidden;
+    list-style: none;
+    padding: 0;
+}
+
+.submenu ul li{
+    margin: 8px;
+}
+
+.sidebar .submenu-btn svg {
+    display: block;       
+    width: 20px;
+    height: 22px;
     flex-shrink: 0;
     fill: currentColor;
+}
+
+.sidebar .submenu-btn span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar .submenu-btn p{
+    margin: 0;
 }
 
 .sidebar ul li a{
@@ -38,10 +110,6 @@ body {
     display: block;
     color: #242d27;
  
-}
-
-.sidebar ul li a:hover {
-    background-color: #e7ece8;
 }
 
 .content {

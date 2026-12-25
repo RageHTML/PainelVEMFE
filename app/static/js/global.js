@@ -1,12 +1,12 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const sidebar = document.getElementById('sidebar');
-    const toggleBtn = document.getElementById('toggle-btn');
 
-    toggleBtn.addEventListener('click', () => {
-        sidebar.classList.toggle('collapsed');
-    });
-});
 
+let submenu_btn = document.querySelectorAll('.submenu-btn');
+submenu_btn.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        let submenu = btn.parentElement?.querySelector('.submenu');
+        submenu.classList.toggle('submenu-open');
+    })
+})
 
 let pop_ativo = false;
 function exibirNotificacao(mensagem, codigo, tipo) {
