@@ -53,6 +53,9 @@
         <symbol id="svgrepo-526223" viewBox="0 0 24 24">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21C13.8546 21 16.0091 20.1434 17.6669 18.7276L20.4697 21.5303C20.7626 21.8232 21.2374 21.8232 21.5303 21.5303C21.8232 21.2374 21.8232 20.7626 21.5303 20.4697L18.7276 17.6669C20.1434 16.0091 21 13.8546 21 11.5C21 6.25329 16.7467 2 11.5 2ZM11.5 4.25C15.5041 4.25 18.75 7.49594 18.75 11.5C18.75 15.5041 15.5041 18.75 11.5 18.75C7.49594 18.75 4.25 15.5041 4.25 11.5C4.25 7.49594 7.49594 4.25 11.5 4.25Z"/>
         </symbol>
+        <symbol id="svgrepo-525626" viewBox="0 0 24 24">
+            <path d="M15.8351 11.6296L9.20467 5.1999C8.79094 4.79869 8 5.04189 8 5.5703L8 18.4297C8 18.9581 8.79094 19.2013 9.20467 18.8001L15.8351 12.3704C16.055 12.1573 16.0549 11.8427 15.8351 11.6296Z" fill="currentColor"/>
+        </symbol>
     </svg>
 
     <div id="notificacao-container"></div>
@@ -72,14 +75,17 @@
             <li>
                 <button class="submenu-btn" type="button">
                     <span>
-                        <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
                             <use href="#svgrepo-525287"></use>
                         </svg>
                         <p>Festas</p>
+                        <svg class="rotate-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#svgrepo-525626"></use>
+                        </svg>
                     </span>
                 </button>
                 <div class="submenu">
-                    <ul class="submenu-list">
+                    <ul>
                         <li>
                             <a href="/festas" class="nav-link">
                                 <span>
@@ -97,6 +103,8 @@
                                         <use href="#svgrepo-526223"></use>
                                     </svg>
                                     <p>Buscar Festas</p>
+                                    
+                    
                                 </span>
                             </a>
                         </li>
@@ -110,20 +118,26 @@
                             <use href="#svgrepo-525593"></use>
                         </svg>
                         <p>Clientes</p>
+                        <svg class="rotate-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <use href="#svgrepo-525626"></use>
+                        </svg>
                     </span>
                 </button>
-                <ul>
-                    <li>
-                        <a href="/clientes">
-                            <span>
-                                <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
-                                    <use href="#svgrepo-525586"></use>
-                                </svg>
-                                <p>Novo Cliente</p>
-                            </span>
-                        </a>
-                    </li>
-                </ul>
+                <div class="submenu">
+                    <ul>
+                        <li>
+                            <a href="/clientes">
+                                <span>
+                                    <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+                                        <use href="#svgrepo-525586"></use>
+                                    </svg>
+                                    <p>Novo Cliente</p>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+               
             </li>
         </ul>
     </div>

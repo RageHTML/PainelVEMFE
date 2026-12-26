@@ -71,6 +71,10 @@ body {
     transition: grid-template-rows 250ms ease;
 }
 
+.rotate-icon-open {
+    transform: rotate(90deg);
+}
+
 .submenu-open {
     grid-template-rows: 1fr;
 }

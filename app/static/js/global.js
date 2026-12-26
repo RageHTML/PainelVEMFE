@@ -4,7 +4,9 @@ let submenu_btn = document.querySelectorAll('.submenu-btn');
 submenu_btn.forEach((btn) => {
     btn.addEventListener('click', () => {
         let submenu = btn.parentElement?.querySelector('.submenu');
+        let rotate_icon = btn.parentElement?.querySelector('.rotate-icon');
         submenu.classList.toggle('submenu-open');
+        rotate_icon.classList.toggle('rotate-icon-open');
     })
 })
 
