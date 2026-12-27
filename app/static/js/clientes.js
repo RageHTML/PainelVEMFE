@@ -37,6 +37,7 @@ let wizard_next = document.querySelector('.wizard-next');
 let wizard_back = document.querySelector('.wizard-back');
 
 let currentStep = 0;
+const lastStep = wizard_steps.length - 1;
 
 function renderStep(){
     wizard_steps.forEach((div, i) => {
@@ -44,15 +45,33 @@ function renderStep(){
     })
     
     wizard_back.hidden = currentStep === 0
-    wizard_next.hidden = currentStep === 3
-    wizard_submit.hidden = currentStep !== 3
+    wizard_next.hidden = currentStep === lastStep
+    wizard_submit.hidden = currentStep !== lastStep
 
 }
 
 function nextStep(){
-    wizard_next.addEventListener('click', () => {
-        console.log("oi");
-    })
+    if (currentStep >= lastStep) return;
+
+    currentStep += 1
+    renderStep();
 }
 
+function prevStep(){
+    if (currentStep <= 0) return;
+
+    currentStep -= 1
+    renderStep();
+}
+
+wizard_next.addEventListener('click', () => {
+    nextStep();        
+})
+
+wizard_back.addEventListener('click', () => {
+    prevStep();        
+})
+
 renderStep();
+
+
