@@ -30,3 +30,29 @@ async function obterFormulario(event) {
 if (formulario) {
     formulario.addEventListener("submit", obterFormulario);
 }
+
+let wizard_steps = document.querySelectorAll('.wizard-step');
+let wizard_submit = document.querySelector('.wizard-submit');
+let wizard_next = document.querySelector('.wizard-next');
+let wizard_back = document.querySelector('.wizard-back');
+
+let currentStep = 0;
+
+function renderStep(){
+    wizard_steps.forEach((div, i) => {
+        div.hidden = i !== currentStep;
+    })
+    
+    wizard_back.hidden = currentStep === 0
+    wizard_next.hidden = currentStep === 3
+    wizard_submit.hidden = currentStep !== 3
+
+}
+
+function nextStep(){
+    wizard_next.addEventListener('click', () => {
+        console.log("oi");
+    })
+}
+
+renderStep();
