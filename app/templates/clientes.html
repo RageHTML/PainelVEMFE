@@ -11,34 +11,53 @@
         <form action="/clientes/registrar" method="post" id="form">
             <div class="wizard-content">
                 <div class="wizard-step">
-                    <label for="nome_completo">Nome Completo:</label>
-                    <input type="text" id="nome_completo" name="nome_completo" placeholder="Ex: Maria Lucia">
-
-                    <label for="data_nascimento">Data de Nascimento:</label>
-                    <input type="date" id="data_nascimento" name="data_nascimento">
+                    <p class="wizard-note">
+                        Vamos abrir um cliente novo. Me fala o nome completo e quando ele nasceu.
+                    </p>
+                    <div class="input">
+                        <label for="nome_completo">Nome Completo</label>
+                        <input type="text" id="nome_completo" name="nome_completo" placeholder="Ex: Maria Lucia">
+                    </div>
+                    <div class="input">
+                        <label for="data_nascimento">Data de Nascimento</label>
+                        <input type="date" id="data_nascimento" name="data_nascimento">
+                    </div>
                 </div>
                 <div class="wizard-step">
-                    <label for="endereco">Endereço:</label>
-                    <input type="text" id="endereco" name="endereco" placeholder="Rua..">
-
-                    <label for="numero">Numero:</label>
-                    <input type="text" id="numero" name="numero" placeholder="689..">
-
-                    <label for="bairro">Bairro:</label>
-                    <input type="text" id="bairro" name="bairro" placeholder="Bairro..">
+                    <p class="wizard-note">
+                        Beleza. Agora onde ele mora? Esse é o endereço da casa dele pro contrato, não o da festa.
+                    </p>
+                    <div class="input">
+                        <label for="endereco">Endereço</label>
+                        <input type="text" id="endereco" name="endereco" placeholder="Rua..">
+                    </div>
+                    <div class="input">
+                        <label for="numero">Numero</label>
+                        <input type="text" id="numero" name="numero" placeholder="689..">
+                    </div>
+                    <div class="input">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" name="bairro" placeholder="Bairro..">
+                    </div>
                 </div>
                 <div class="wizard-step">
-                    <label for="cpf">CPF (Apenas números):</label>
-                    <input type="text" id="cpf" name="cpf" placeholder="12345678900">
-
-                    <label for="nome_mae">Nome da Mãe:</label>
-                    <input type="text" id="nome_mae" name="nome_mae" placeholder="Ex: Ana Maria">
+                    <p class="wizard-note">
+                        Pra fechar, só o CPF e o nome da mãe — pra confirmar tudo certinho e não dar rolo depois.
+                    </p>
+                    <div class="input">
+                        <label for="cpf">CPF (Apenas números)</label>
+                        <input type="text" id="cpf" name="cpf" placeholder="12345678900">
+                    </div>
+                    <div class="input">
+                        <label for="nome_mae">Nome da Mãe</label>
+                        <input type="text" id="nome_mae" name="nome_mae" placeholder="Ex: Ana Maria">
+                    </div>
                 </div>
             </div> 
           
-            <div class="wizard-btns">
-                <button type="button" class="wizard-next">Proximo</button>
+            <div class="wizard-btns"> 
                 <button type="button" class="wizard-back">Voltar</button>
+                <button type="button" class="wizard-next">Proximo</button>
                 <button type="submit" class="wizard-submit">Enviar</button>
             </div>
          

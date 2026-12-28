@@ -44,8 +44,8 @@ function renderStep(){
         div.hidden = i !== currentStep;
     })
     
-    wizard_back.hidden = currentStep === 0
     wizard_next.hidden = currentStep === lastStep
+    wizard_back.hidden = currentStep === 0
     wizard_submit.hidden = currentStep !== lastStep
 
 }
