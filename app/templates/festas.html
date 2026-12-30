@@ -10,25 +10,6 @@
 {% endblock %}
 
 {% block content %}
-
-  <!-- 
-
-      <div id="div_descricao">
-        <p>Adiconar Items</p>
-        <button id="btn_novo_item" type="button">+</button>
-        <p>Items</p>
-        <div id="div_items"></div>
-    </div>
-
-      <div id="modal-blur">
-        <div id="modal-background">
-            <button type="button" id="btn-fechar">X</button>
-        </div>
-    </div>
-  
-  -->
-
-
     <div class="wizard">
         <form action="/clientes/registrar" method="post" id="form">
             <div class="wizard-content">
@@ -64,6 +45,7 @@
                     </div>
                 </div>
                 <div class="wizard-step">
+                    <p class="wizard-note">Agora vamos montar a descrição dos produtos escreva o nome e a quantidade e depois clique no + para adicionar.</p>
                     <div class="input">
                         <label for="bairro">Nome</label>
                         <input type="text" class="nome_item"  placeholder="Balao..">
@@ -74,7 +56,8 @@
                     </div>
                     <div class="input">
                         <button type="button" class="btn-new">+</button>
-                        <div class="items"></div>
+                        <div class="items">
+                        </div>
                     </div>
                 </div>
                 <div class="wizard-step">

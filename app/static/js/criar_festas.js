@@ -5,7 +5,15 @@ let clienteEncontrado = null;
 let items = []
 
 function criarItem(nome_do_item, quantidade_item) {
+
+    nome_do_item = nome_do_item.trim();
+    quantidade_item = quantidade_item.trim();
     
+    if (!nome_do_item || !quantidade_item) {
+        return;
+    }
+
+
     let novo_item = {
         "nome_item": nome_do_item,
         "quantidade_item": quantidade_item
@@ -15,20 +23,19 @@ function criarItem(nome_do_item, quantidade_item) {
 
     let div_items = document.querySelector(".items")
 
-    console.log(div_items)
     let div_item = document.createElement("div")
-    div_item.setAttribute("id", `div_item`)
+    div_item.className = "item"
 
     let nome_item = document.createElement("p")
-    nome_item.textContent = nome_do_item
+    nome_item.textContent = `${quantidade_item} - ${nome_do_item}`
     
-    let btn_item = document.createElement("button")
-    btn_item.setAttribute("id", "btn_item")
-    btn_item.setAttribute("type", "button")
-    btn_item.textContent = "x"
+    let btn_close = document.createElement("button")
+    btn_close.className = "btn_close"
+    btn_close.type = "button"
+    btn_close.textContent = "x"
 
 
-    btn_item.addEventListener("click", () => {
+    btn_close.addEventListener("click", () => {
         div_item.remove()
         const indice = items.indexOf(novo_item)
 
@@ -37,9 +44,11 @@ function criarItem(nome_do_item, quantidade_item) {
         }
     })
 
-    div_items.appendChild(div_item)
-    div_item.appendChild(nome_item)
-    div_item.appendChild(btn_item)
+    if (div_items) {
+        div_items.appendChild(div_item)
+        div_item.appendChild(nome_item)
+        div_item.appendChild(btn_close)
+    }
 }
 
 const btn_new = document.querySelector(".btn-new");
