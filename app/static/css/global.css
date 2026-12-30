@@ -125,7 +125,7 @@ body {
 .wizard {
     display: flex;
     max-width: 960px;
-    flex-direction: column;
+    flex-direction: row;
     min-height: calc(100dvh - 40px);
 }
 
@@ -237,4 +237,16 @@ body {
     border-radius: 8px;
     border: none;
     background-color: #e6e6e6;
+}
+
+.steps-icons {
+    width: 400px;
+    height: 500px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    translate: 0px 100px;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: hidden;
 }

@@ -1,7 +1,6 @@
 const campo_busca = document.getElementById("nome_completo");
 const lista_clientes = document.getElementById("lista_clientes");
 const formulario = document.getElementById("form");
-const formulario_item = document.getElementById("form_item");
 let clienteEncontrado = null;
 let items = []
 
@@ -14,7 +13,9 @@ function criarItem(nome_do_item, quantidade_item) {
 
     items.push(novo_item)
 
-    let div_items = document.getElementById("div_items")
+    let div_items = document.querySelector(".items")
+
+    console.log(div_items)
     let div_item = document.createElement("div")
     div_item.setAttribute("id", `div_item`)
 
@@ -40,6 +41,16 @@ function criarItem(nome_do_item, quantidade_item) {
     div_item.appendChild(nome_item)
     div_item.appendChild(btn_item)
 }
+
+const btn_new = document.querySelector(".btn-new");
+
+btn_new.addEventListener("click", (event) => {
+    const nome_item = document.querySelector(".nome_item")
+    const qntd_item = document.querySelector(".qntd_item")
+
+    criarItem(nome_item.value,qntd_item.value)
+})
+
 
 if (campo_busca) {
     campo_busca.addEventListener("input", async (event) => {
@@ -110,30 +121,47 @@ if (formulario) {
     });
 }
 
-if (formulario_item) {
-    formulario_item.addEventListener("submit", async (event) => {
-        event.preventDefault();
+let wizard_steps = document.querySelectorAll('.wizard-step');
+let wizard_submit = document.querySelector('.wizard-submit');
+let wizard_next = document.querySelector('.wizard-next');
+let wizard_back = document.querySelector('.wizard-back');
 
-        let form = new FormData(formulario_item)
-        let campos_iterator = form.entries()
-        let campos = Object.fromEntries(campos_iterator)
+let currentStep = 0;
+const lastStep = wizard_steps.length - 1;
 
-        exibirNotificacao("Item criado!", "200", "sucesso");
-        criarItem(campos.nome_item, campos.quantidade_item)
-        formulario_item.reset();
+function renderStep(){
+    wizard_steps.forEach((div, i) => {
+        div.hidden = i !== currentStep;
     })
+    
+    wizard_next.hidden = currentStep === lastStep
+    wizard_back.hidden = currentStep === 0
+    wizard_submit.hidden = currentStep !== lastStep
+
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const btn_fechar = document.getElementById('btn-fechar');
-    const modalBlur = document.getElementById('modal-blur');
-    const btn_novo_item = document.getElementById('btn_novo_item');
-    
-    btn_novo_item.addEventListener('click', (event) => {
-        modalBlur.style.display = 'flex';
-    });
+function nextStep(){
+    if (currentStep >= lastStep) return;
 
-    btn_fechar.addEventListener('click', (event) => {
-        modalBlur.style.display = 'none';
-    })
-});
+    currentStep += 1
+    renderStep();
+}
+
+function prevStep(){
+    if (currentStep <= 0) return;
+
+    currentStep -= 1
+    renderStep();
+}
+
+wizard_next.addEventListener('click', () => {
+    nextStep();        
+})
+
+wizard_back.addEventListener('click', () => {
+    prevStep();        
+})
+
+renderStep();
+
+

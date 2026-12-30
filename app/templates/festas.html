@@ -10,59 +10,109 @@
 {% endblock %}
 
 {% block content %}
-    <div class="wizard">
-        <form method="post" id="form">
-            <label for="nome_completo">Nome Completo do Cliente:</label>
-            <input type="text" id="nome_completo" name="nome_completo" list="lista_clientes" autocomplete="off" placeholder="Digite o nome...">
-            <datalist id="lista_clientes"></datalist>
 
-            <label for="endereco">Endereço da Festa:</label>
-            <input type="text" id="endereco" name="endereco" placeholder="Rua..">
+  <!-- 
 
-            <label for="numero">Numero do Endereço da Festa:</label>
-            <input type="text" id="numero" name="numero" placeholder="689..">
-
-            <label for="bairro">Bairro da Festa:</label>
-            <input type="text" id="bairro" name="bairro" placeholder="Bairro..">
-
-            <label for="tema">Tema:</label>
-            <input type="text" id="tema" name="tema" placeholder="Tema..">
-
-            <label for="valor">Valor:</label>
-            <input type="text" id="valor" name="valor" autocomplete="off" placeholder="Digite o valor...">
-
-            <label for="data_entregue">Data de Entrega:</label>
-            <input type="date" id="data_entregue" name="data_entregue" autocomplete="off" placeholder="Digite o valor...">
-
-            <label for="forma_pagamento">Forma de pagamento</label>
-            <select name="forma_pagamento" id="forma_pagamento">
-                <option value="pix">Pix</option>
-                <option value="dinheiro">Dinheiro</option>
-                <option value="cartao">Cartão</option>
-            </select>
-            <button type="submit">Enviar</button>
-        </form>
-    </div>
-
-    <div id="div_descricao">
+      <div id="div_descricao">
         <p>Adiconar Items</p>
         <button id="btn_novo_item" type="button">+</button>
         <p>Items</p>
         <div id="div_items"></div>
     </div>
 
-    <div id="modal-blur">
+      <div id="modal-blur">
         <div id="modal-background">
             <button type="button" id="btn-fechar">X</button>
-            <form metod="post" id="form_item">
-                <label for="nome_item">Nome do Item</label>
-                <input name="nome_item" id="nome_item" type="text">
+        </div>
+    </div>
+  
+  -->
 
-                <label for="quantidade_item">Quatidade</label>
-                <input name="quantidade_item" id="quantidade_item" type="number">
-                
-                <button type="submit">Adicionar</button>
-            </form>
+
+    <div class="wizard">
+        <form action="/clientes/registrar" method="post" id="form">
+            <div class="wizard-content">
+                <div class="wizard-step">
+                    <p class="wizard-note">
+                        Vamos montar uma festa agora. Me diga o nome do cliente e, se tiver tema, qual é.
+                    </p>
+                    <div class="input">
+                        <label for="nome_completo">Nome Completo</label>
+                        <input type="text" id="nome_completo" name="nome_completo" list="lista_clientes" autocomplete="off" placeholder="Digite o nome...">
+                        <datalist id="lista_clientes"></datalist>
+                    </div>
+                    <div class="input">
+                        <label for="tema">Tema</label>
+                        <input type="text" id="tema" name="tema" placeholder="Tema..">
+                    </div>
+                </div>
+                <div class="wizard-step">
+                    <p class="wizard-note">
+                       Beleza. Agora qual é o endereço da festa? Esse vai pro contrato como o local do evento, não o da casa do cliente.
+                    </p>
+                    <div class="input">
+                        <label for="endereco">Endereço</label>
+                        <input type="text" id="endereco" name="endereco" placeholder="Rua..">
+                    </div>
+                    <div class="input">
+                        <label for="numero">Numero</label>
+                        <input type="text" id="numero" name="numero" placeholder="689..">
+                    </div>
+                    <div class="input">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" name="bairro" placeholder="Bairro..">
+                    </div>
+                </div>
+                <div class="wizard-step">
+                    <div class="input">
+                        <label for="bairro">Nome</label>
+                        <input type="text" class="nome_item"  placeholder="Balao..">
+                    </div>
+                    <div class="input">
+                        <label for="bairro">Quantidade</label>
+                        <input type="text" class="qntd_item"  placeholder="1..">
+                    </div>
+                    <div class="input">
+                        <button type="button" class="btn-new">+</button>
+                        <div class="items"></div>
+                    </div>
+                </div>
+                <div class="wizard-step">
+                    <p class="wizard-note">
+                        Pra fechar, qual é o valor da festa, a forma de pagamento e a data que ela vai ocorrer — pra deixar tudo certinho no contrato e não dar rolo depois.
+                    </p>
+                    <div class="input">
+                        <label for="valor">Valor</label>
+                        <input type="text" id="valor" name="valor" autocomplete="off" placeholder="Digite o valor...">
+                    </div>
+                    <div class="input">
+                        <label for="data_entregue">Data de Entrega</label>
+                        <input type="date" id="data_entregue" name="data_entregue" autocomplete="off" placeholder="Digite o valor...">
+                    </div>
+                    <div class="input">
+                        <label for="forma_pagamento">Forma de pagamento</label>
+                        <select name="forma_pagamento" id="forma_pagamento">
+                            <option value="pix">Pix</option>
+                            <option value="dinheiro">Dinheiro</option>
+                            <option value="cartao">Cartão</option>
+                        </select>   
+                    </div>
+                </div>
+
+            </div> 
+          
+            <div class="wizard-btns"> 
+                <button type="button" class="wizard-back">Voltar</button>
+                <button type="button" class="wizard-next">Proximo</button>
+                <button type="submit" class="wizard-submit">Enviar</button>
+            </div>
+         
+        </form>
+
+        <div class="steps-icons">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <use href="#svgrepo-pin-map"></use>
+            </svg>            
         </div>
     </div>
 {% endblock %}
